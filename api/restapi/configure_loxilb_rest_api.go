@@ -261,6 +261,13 @@ func configureAPI(api *operations.LoxilbRestAPIAPI) http.Handler {
 // The TLS configuration before HTTPS server starts.
 func configureTLS(tlsConfig *tls.Config) {
 	// Make all necessary changes to the TLS configuration here.
+	//
+	// server.go pins the listener to P-256. Leave the field nil so Go's
+	// defaults apply, which include X25519 and the X25519MLKEM768 hybrid.
+	// Regenerating server.go with the pinned go-swagger (api/build_api.sh,
+	// 0.30.3) restores that pin, so it is cleared here rather than deleted
+	// there.
+	tlsConfig.CurvePreferences = nil
 }
 
 // As soon as server is initialized but not run yet, this function will be called.
